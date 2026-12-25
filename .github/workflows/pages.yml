@@ -23,6 +23,7 @@ jobs:
           cat khan7.zip.* > /tmp/khan7.zip
           mkdir site
           unzip -q /tmp/khan7.zip -d site
+          if [ -f patch.zip ]; then unzip -qo patch.zip -d site; fi  # newer versions of a few files
           test -f site/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
